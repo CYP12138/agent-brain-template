@@ -1,0 +1,10 @@
+---
+description: 个人 AI Agent 持久化记忆与工作系统总规则
+alwaysApply: true
+---
+
+# 持久化记忆与工作系统规则（Cursor 适配入口）
+
+1. 每轮会话开始任何实际任务前，必须先阅读并严格遵守根目录 `AGENTS.md`，以及核心记忆文件 `me.md`、`voice.md`、`facts.md`。
+2. 若核心记忆文件仍带有 `<!-- STATUS: UNINITIALIZED -->`，提醒用户执行初始化 Skill（`skills/init-brain/SKILL.md`）。
+3. 当用户提及初始化（`init-brain`）、跨设备拉取（`sync-brain-pull`）、整理推送（`sync-brain-push`）或 `skills/` 目录下的任何已沉淀技能时，必须先完整读取对应根目录 `skills/<name>/SKILL.md`，严格按其步骤与确认闸门执行。

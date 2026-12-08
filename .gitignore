@@ -1,0 +1,16 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Agent local private settings
+.claude/settings.local.json
+.codebuddy/settings.local.json
+.workbuddy/settings.local.json
+
+# Eval temporary outputs (keep cases, grader & log.md)
+evals/**/latest_report.json
