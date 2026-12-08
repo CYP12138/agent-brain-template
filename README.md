@@ -71,6 +71,33 @@ flowchart LR
 
 ---
 
+## 日常进阶习惯
+
+- **先写简报再干活**：大活按 [`briefs/_TEMPLATE.md`](briefs/_TEMPLATE.md) 写清目标与避坑，先让 Agent 最多提 5 个问题。
+- **跑通即沉淀**：刚陪跑完的重复活，用 [`skill-capture`](skills/skill-capture/SKILL.md) 存成独立 Skill。
+- **体检与自动迭代**：用 [`eval-run`](skills/eval-run/SKILL.md) 跑分定位短板，再用 [`skill-optimize`](skills/skill-optimize/SKILL.md) 在护栏内自动调优。
+- **主编审稿守门**：重要交付前跑一遍 [`taste-review`](skills/taste-review/SKILL.md)，只找问题不代写；烦心重复活记入 [`annoyances.md`](annoyances.md)。
+- **每周记忆大扫除**：定期用 [`brain-cleanup`](skills/brain-cleanup/SKILL.md) 清理过期、冲突、重复与超一页条目。
+- **勤开新会话**：上下文变长或车轱辘话时，用 [`handoff`](skills/handoff/SKILL.md) 存一页交接单再切新窗。
+
+---
+
+## 进阶：多 Agent 并行（指引）
+
+当你已经有清晰的简报与 Eval 兜底，可以用多条 Agent 产线并行推进独立任务：
+
+1. **隔离工作区**：用 `git worktree` 为同一仓库拆出互不打架的平行目录：
+   ```shell
+   git worktree add ../myapp-pricing-page -b pricing-page
+   git worktree add ../myapp-onboarding -b onboarding
+   git worktree add ../myapp-bug-412 -b bug-412
+   ```
+2. **养一个待办简报池**：把写好的独立简报提前放进 `briefs/queue/`，主窗口或调度 Agent 按序派发。
+3. **跨模型质检**：尽量用另一家厂商的模型对照 `taste.md` 与 `GRADER.md` 做验收，把最强模型用在规划和质检上，批量执行交给更快更省的模型。
+4. **分批集中验收**：不要每次 Agent 完工都立刻打断自己，让各产线把结果记入日志，每天固定早晚集中审两次。
+
+---
+
 ## 目录结构
 
 | 路径 | 用途 |
@@ -80,12 +107,15 @@ flowchart LR
 | `voice.md` | 高频输出体裁、语气规范、排版规则与表达黑名单 |
 | `facts.md` | 带日期的跨项目业务事实、工具链、衡量指标与交付红线 |
 | `decisions.md` | 历史重要决策台账（只追加、标废弃） |
-| `taste.md` | 质量与输出审美标准（5 正 5 反提炼 + 日常毙稿迭代） |
+| `taste.md` | 质量与输出审美标准（5 正 5 反提炼、红线与日常毙稿迭代） |
 | `inbox.md` | 日常碎片速记入口（归档后仅末尾加状态标记，不删原文） |
+| `annoyances.md` | 工作烦心事清单（高耗时重复活候选池） |
+| `briefs/` | 可复用任务简报模板（`_TEMPLATE.md`）与待派池（`queue/`） |
+| `handoffs/` | 跨会话一页纸交接单（只新建不覆盖） |
 | `projects/` | 项目档案目录（含 `_TEMPLATE.md` 模板） |
 | `people/` | 合作对象档案目录（含 `_TEMPLATE.md` 模板） |
-| `skills/` | 可复用标准作业流程（`SKILL.md`） |
-| `evals/` | 各 Skill 对应的评测集与二分法裁判模板（含 `_TEMPLATE/`） |
+| `skills/` | 可复用标准作业流程（`SKILL.md`，新建参照 `_TEMPLATE/SKILL_TEMPLATE.md`） |
+| `evals/` | 各 Skill 对应的评测集、二分法裁判、对账与盲测模板（含 `_TEMPLATE/`） |
 | `.agents/` / `CLAUDE.md` / `.claude/` / `.cursor/` / `.workbuddy/` | 多 Agent 工具兼容配置与薄转发入口 |
 
 ---
@@ -97,10 +127,17 @@ flowchart LR
 | `init-brain` | 首次导入后交互式冷启动初始化（4 阶段可断点续跑） | `skills/init-brain/SKILL.md` |
 | `sync-brain-pull` | 跨电脑拉取最新记忆并自动重读核心文件 | `skills/sync-brain-pull/SKILL.md` |
 | `sync-brain-push` | 整理 `inbox.md` 归档 + 敏感信息检查 + 二次确认推送 | `skills/sync-brain-push/SKILL.md` |
+| `brain-cleanup` | 每周记忆大扫除：过期、冲突、重复与超一页检查 | `skills/brain-cleanup/SKILL.md` |
+| `handoff` | 切换新会话前沉淀一页纸交接单到 `handoffs/` | `skills/handoff/SKILL.md` |
+| `skill-capture` | 把刚跑通的真活沉淀为标准化 Skill 并同步入口 | `skills/skill-capture/SKILL.md` |
+| `eval-run` | 一条指令跑完指定 Skill 的全量 Eval 并输出分析建议 | `skills/eval-run/SKILL.md` |
+| `skill-optimize` | 在固定 Eval 护栏内自动迭代优化 `SKILL.md` | `skills/skill-optimize/SKILL.md` |
+| `taste-review` | 对照 `taste.md` 与 `voice.md` 审稿或挖掘隐性规则 | `skills/taste-review/SKILL.md` |
 
 ---
 
-## 开源协议
+## 开源协议与致谢
 
-本项目基于 [MIT License](LICENSE) 开源。
+- 本项目基于 [MIT License](LICENSE) 开源。
+- 设计方法论参考 Greg Isenberg 的实战指南：[《7-step AI Agent playbook》](https://x.com/gregisenberg/status/2128546860163879229)。
 

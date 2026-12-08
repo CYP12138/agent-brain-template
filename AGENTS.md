@@ -22,6 +22,34 @@
    - 在执行任何无法撤销或会产生外部影响的操作前（例如：对外发送邮件/消息、公开发布内容、涉及资金/付费的操作、删除文件或数据、推送远端、覆盖外部系统状态等），**必须先向用户请示并获得明确确认**。
    - 在未获得明确授权前，一律只输出草稿或修改提案。
 
+## 日常工作规则（Working Rules）
+
+1. **任务简报**
+   - 遇到大活、复杂任务或边界模糊的需求时，先按 `briefs/_TEMPLATE.md` 整理成简报，**动手前最多先向用户提 5 个问题**。
+   - 若用户口述零散需求，先整理回标准简报模板并请用户确认后再动手。
+   - 反复使用的简报存入 `briefs/`（按主题命名）；待派发任务可放入 `briefs/queue/`。
+
+2. **记忆卫生与会话交接**
+   - 单个记忆文件超过约一页时，主动提议按主题拆分，避免篇幅过长导致漏读细节。
+   - 同一件事用户被迫叮嘱到第二遍时，说明记忆库缺一条记录，主动提议补入对应记忆文件并标注日期。
+   - 会话变长或开始出现重复兜圈、遗忘刚叮嘱的要求时，建议先执行 `handoff` 留存交接单再开新会话。
+   - 任务中途需要检索或通读大量资料时，优先派只读子代理（Subagent）啃材料，只把精简摘要带回主会话。
+
+3. **自主权限清单（通用默认，`me.md` 个人设置优先）**
+   - **直接执行**：只读查询、分析总结、起草内容、编辑可追溯的本地文本文件。
+   - **必须先请示**：涉及资金/付费、对外发送消息或邮件、删除文件或数据、推送远端、修改外部系统状态。
+
+4. **拒绝第一个「不行」**
+   - 判断某件事做不到之前，必须先给出至少 **3 条绕路或替代方案**，再由用户决定是否放弃。
+
+5. **安全铁律**
+   - 密码、银行卡号、API Key / Token 一律不进聊天框和仓库，锁进工具保险库或密码管理器。
+   - 接入外部工具坚持**一次只接一个**，先从**只读权限**试起，用小测试核验稳了再接下一个。
+   - 任何新的自动化或定时任务，前两周一律只跑**草稿模式**（备好内容、人工发送），直到连续 **10 次**草稿一字未改直接满意，才放手全自动运行。
+
+6. **`skill-optimize` 本地自迭代授权**
+   - 仅在用户显式触发 `skill-optimize` 时生效：允许在本地对目标 `skills/<skill-name>/SKILL.md` 单文件执行 `git commit` 与 `git checkout --` 回滚，**严禁碰其他文件，严禁执行 `git push`**。
+
 ## 目录结构索引（Brain Map）
 
 ### 记忆与档案正文
@@ -29,14 +57,17 @@
 - `voice.md`：写作与沟通风格、高频体裁、排版规范与表达禁忌
 - `facts.md`：经核实、带日期标注的真实业务事实、工具链与交付红线
 - `decisions.md`：历史重要决策台账（日期、决策内容与原因）
-- `taste.md`：我的审美与质量判断标准（5 正例 + 5 反例及日常迭代记录）
+- `taste.md`：我的审美与质量判断标准（5 正例 + 5 反例、红线规则及日常毙稿迭代记录）
 - `inbox.md`：日常临时想法与待归档碎片速记入口
+- `annoyances.md`：工作烦心事清单（高耗时重复环节，作为新 Skill 候选池）
+- `briefs/`：可复用的任务简报（含 `briefs/_TEMPLATE.md` 与 `briefs/queue/` 待派池）
+- `handoffs/`：跨会话交接单（`YYYY-MM-DD-<主题>.md`，只新增不覆盖）
 - `people/`：常见合作对象档案（每人一页，新建参照 `people/_TEMPLATE.md`）
 - `projects/`：进行中与历史项目档案（每项目一页，新建参照 `projects/_TEMPLATE.md`）
 
 ### 技能与评测
-- `skills/`：经过真实任务验证的标准作业流程（`SKILL.md`）
-- `evals/`：各 Skill 对应的评测集与二分法裁判标准（`evals/_TEMPLATE/` 为通用模板）
+- `skills/`：经过真实任务验证的标准作业流程（`SKILL.md`；新建参照 `skills/_TEMPLATE/SKILL_TEMPLATE.md`）
+- `evals/`：各 Skill 对应的评测集、二分法裁判与盲测留底（`evals/_TEMPLATE/` 为通用模板，含 `GRADER_TEMPLATE.md`、`calibration_TEMPLATE.md`、`log_TEMPLATE.md`）
 
 ### 多工具适配层（仅作引用/薄转发，规则与技能正文以根目录为准）
 - `.agents/skills.json`：Antigravity Skill 目录注册（指向 `skills/`）
@@ -51,3 +82,9 @@
 | 首次导入后交互式初始化（4 阶段可断点续跑） | `init-brain` | `skills/init-brain/SKILL.md` |
 | 切换电脑或开工前，拉取远端最新记忆并对齐上下文 | `sync-brain-pull` | `skills/sync-brain-pull/SKILL.md` |
 | 收工前整理 `inbox.md` 归档，经敏感信息检查与二次确认后推送 | `sync-brain-push` | `skills/sync-brain-push/SKILL.md` |
+| 每周记忆大扫除：列出过期、冲突、重复与超一页条目并确认处理 | `brain-cleanup` | `skills/brain-cleanup/SKILL.md` |
+| 切换新会话前，沉淀一页纸交接单到 `handoffs/` | `handoff` | `skills/handoff/SKILL.md` |
+| 把刚跑通的真活沉淀为标准化 Skill 并生成各工具入口 | `skill-capture` | `skills/skill-capture/SKILL.md` |
+| 一条指令跑完指定 Skill 的全量 Eval 并输出分析建议 | `eval-run` | `skills/eval-run/SKILL.md` |
+| 在固定评测集护栏内自动微调迭代 `SKILL.md`（仅本地 commit/回滚） | `skill-optimize` | `skills/skill-optimize/SKILL.md` |
+| 对照 `taste.md` 与 `voice.md` 做主编审稿或挖掘隐性审美规则 | `taste-review` | `skills/taste-review/SKILL.md` |

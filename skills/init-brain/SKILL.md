@@ -22,7 +22,7 @@ description: 引导新用户完成个人持久化记忆系统的 4 阶段冷启�
 | 阶段 | 检测标准 | 状态判定 |
 | --- | --- | --- |
 | **阶段 1：个人档案采访** | `me.md`、`voice.md`、`facts.md` 均不再包含 `<!-- STATUS: UNINITIALIZED -->` | 已完成 / 未完成 |
-| **阶段 2：首个痛点 Skill** | `skills/` 下存在除 `init-brain`、`sync-brain-pull`、`sync-brain-push` 之外的新 Skill | 已完成 / 未完成 |
+| **阶段 2：首个痛点 Skill** | `skills/` 下存在除全部内置 Skill（`init-brain`、`sync-brain-pull`、`sync-brain-push`、`brain-cleanup`、`handoff`、`skill-capture`、`eval-run`、`skill-optimize`、`taste-review`）及 `_TEMPLATE` 之外的新 Skill | 已完成 / 未完成 |
 | **阶段 3：10 案 Eval 基线** | `evals/<skill-name>/` 下存在 `GRADER.md`、`cases/case-01`～`case-10` 与 `log.md` | 已完成 / 未完成 |
 | **阶段 4：审美标准 `taste.md`** | `taste.md` 不再包含 `<!-- STATUS: UNINITIALIZED -->`（或 `decisions.md` 已记录暂缓原因） | 已完成 / 已暂缓 / 未完成 |
 
@@ -79,15 +79,14 @@ description: 引导新用户完成个人持久化记忆系统的 4 阶段冷启�
    - 引导用户挑刺、修改，陪用户一起把这一遍彻底改到「可以直接拿去交付/使用」为止；
    - 过程中留意用户纠正过的口径、格式、顺序和禁忌，这些正是 Skill 的核心价值。
 4. **提炼并保存为 Skill**：
-   - 将陪做过程中验证有效的完整流程提炼为 `skills/<skill-name>/SKILL.md`（`<skill-name>` 使用简短英文小写连字符命名，如 `weekly-status-report`），必须包含：
-     - YAML Frontmatter（`name`、`description`）
+   - 参照 `skills/skill-capture/SKILL.md` 的流程，将陪做过程中验证有效的完整流程提炼为 `skills/<skill-name>/SKILL.md`（`<skill-name>` 使用简短英文小写连字符命名，如 `weekly-status-report`），必须包含：
+     - YAML Frontmatter（`name`、`description`，把平时口头派活的原话写进 `description`）
      - 适用场景与执行前必读
-     - 标准化操作步骤与判断规则
-     - 输出格式规范
+     - 标准化操作步骤与判断规则（规则后写清「因为……」）
+     - 完成标准与输出格式规范
      - 交付前自检清单（Self-Check）
-     - 常见易错点备忘（把刚才陪做时踩过的坑写进去）
-   - 展示 `SKILL.md` 草稿请用户确认后落盘。
-   - 同步更新根目录 `AGENTS.md` 中的「常用 Skill 速查表」，并提示/同步在 `.claude/commands/<skill-name>.md` 与 `.workbuddy/skills/<skill-name>/SKILL.md` 生成薄转发入口（如用户使用对应工具）。
+     - 历史避坑记录（把刚才陪做时踩过的坑带 `[YYYY-MM-DD]` 写进去）
+   - 展示 `SKILL.md` 草稿请用户确认后落盘，并同步生成 `.claude/commands/<skill-name>.md`、`.workbuddy/skills/<skill-name>/SKILL.md` 与各处速查表。
 
 ---
 
@@ -101,13 +100,12 @@ description: 引导新用户完成个人持久化记忆系统的 4 阶段冷启�
      - 原始输入文件（如 `input.txt` / `input.md`）
      - `README.md`（记录来源、场景类型、核心考察点与预期要点）
    - 创建 `GRADER.md`：
-     - 设计 **5～8 道严格「通过（PASS）/ 失败（FAIL）」二分法是非题**，涵盖结构规范、数据准确性、风格合规、业务红线与陷阱识别；
+     - 设计 **3～6 道（最多 8 道）严格「通过（PASS）/ 失败（FAIL）」二分法是非题**，涵盖结构规范、数据准确性、风格合规、业务红线与陷阱识别；
      - 明确**一票否决制**：单个案例必须所有是非题全为 `PASS` 才算整案 `PASS`；**严禁使用 1～5 分模糊打分**。
    - 若该任务存在客观格式、字段枚举或禁词校验，可额外编写轻量 `grader.py` 辅助自动核验。
+   - 以后攒到更多真实案例时，留 2～5 个放进 `holdout/` 作为留底盲测题（调优期间严禁查看）。
 3. **实际跑一遍 Eval**：
-   - 严格按照 `skills/<skill-name>/SKILL.md` 对 `case-01` ～ `case-10` 逐一执行并落盘 `output.md`；
-   - 再逐案严格对照 `GRADER.md`（及 `grader.py`，如有）对每道是非题给出明确 `PASS` / `FAIL` 判定与依据，写入各案 `eval_result.md`；
-   - 汇总写入 `evals/<skill-name>/log.md`。
+   - 按照 `skills/eval-run/SKILL.md` 的流程执行全量评测并汇总写入 `evals/<skill-name>/log.md` 与 `results/YYYY-MM-DD.md`。
 4. **向用户展示当前通过率**：
    - **结论先行**：直接给出基线通过率，例如「**当前基线通过率：`7 / 10 (70%)`**」；
    - 用表格展示 `case-01` ～ `case-10` 的逐题 PASS/FAIL 矩阵与失分原因；
@@ -121,7 +119,7 @@ description: 引导新用户完成个人持久化记忆系统的 4 阶段冷启�
    - 请用户分享 **5 个爱不释手的好作品**（可以是自己或他人写的报告、方案、邮件、文档、代码等）和 **5 个忍无可忍的反例**，并分别用一两句话说明「好在哪 / 差在哪」。
    - **样本不足兜底策略**：若用户手头一时凑不齐 5+5，可先基于已提供的样本提炼第一版并注明待补充；若完全暂无样本，**经用户确认后**可暂留空并在 `decisions.md` 记录「暂缓填写 `taste.md`，待日常毙稿或后续收集真实正反例后补充」。**严禁由 Agent 替用户虚构个人审美标准。**
 2. **提炼并落盘 `taste.md`**：
-   - 从真实正反例中提炼出可执行的审美维度、正反对照表与明确红线（让后续 Agent 一看就知道什么是好、什么是雷区）；
+   - 从真实正反例中提炼出核心审美维度、正反对照表，以及「永远坚持 / 绝对砍掉 / 及格红线」三栏（让后续 Agent 一看就知道什么是好、什么是雷区）；
    - 展示草稿请用户确认后，带 `[YYYY-MM-DD]` 写入 `taste.md`，并移除顶部的 `<!-- STATUS: UNINITIALIZED -->` 标记。
 
 ---
@@ -131,10 +129,11 @@ description: 引导新用户完成个人持久化记忆系统的 4 阶段冷启�
 当 4 个阶段均已处理完毕（或暂缓项已记录到 `decisions.md`）后：
 1. 汇总本次初始化已创建/更新的文件清单。
 2. 提醒用户将本地仓库绑定到自己的私有 Git 远端（如 `git remote add origin <私有仓库地址>` 并完成首次推送）。
-3. 简明说明后续日常持久化工作流：
+3. 简明说明后续日常持久化工作流与常用内置 Skill：
    - **开工 / 切换电脑前**：运行 `sync-brain-pull`；
-   - **日常工作中**：临时想法、新事实、踩坑经验随手按 `- [YYYY-MM-DD] ...` 追加到 `inbox.md`；
-   - **收工 / 切换电脑前**：运行 `sync-brain-push`（两段确认归档与安全推送）。
+   - **日常工作中**：临时想法、新事实、踩坑经验随手按 `- [YYYY-MM-DD] ...` 追加到 `inbox.md`，烦心重复活记入 `annoyances.md`；
+   - **收工 / 切换电脑前**：运行 `sync-brain-push`（含收工回顾、归档落盘与安全推送）；
+   - **进阶习惯**：切会话前用 `handoff`、跑通新活后用 `skill-capture`、做体检与迭代用 `eval-run` / `skill-optimize`、交付前用 `taste-review` 审稿、每周用 `brain-cleanup` 大扫除。
 
 ---
 
