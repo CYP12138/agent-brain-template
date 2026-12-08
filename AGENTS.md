@@ -50,6 +50,11 @@
 6. **`skill-optimize` 本地自迭代授权**
    - 仅在用户显式触发 `skill-optimize` 时生效：允许在本地对目标 `skills/<skill-name>/SKILL.md` 单文件执行 `git commit` 与 `git checkout --` 回滚，**严禁碰其他文件，严禁执行 `git push`**。
 
+7. **多 Agent 并行准则（自动识别 + 确认后派发）**
+   - **自动识别适用场景**：当需求可拆分为 **≥2 个互不依赖、终点清晰且具备明确验收/Eval 标准的子任务**（或 `briefs/queue/` 中有多份独立简报）时，主动识别并建议采用多 Agent 并行；若任务边界模糊、高度依赖临场判断或彼此强耦合，则保持单窗口亲自带，不硬拆并行。
+   - **先出方案再派发**：提出并行拆分方案（子任务清单、隔离方式与验收标准），**经用户确认后再启动并行执行**，避免误开多 Agent 消耗额度或污染工作区。
+   - **隔离执行与跨模型质检**：代码类任务优先用独立工作区（如 `git worktree` 或工具内置隔离分支/子代理）避免冲突，非代码任务分独立输出目录；完工后优先换用另一家模型（或全新独立上下文）对照 `taste.md` 与 Eval 做质检，最终汇总成一份精简总汇报交用户集中验收。
+
 ## 目录结构索引（Brain Map）
 
 ### 记忆与档案正文
@@ -62,6 +67,7 @@
 - `annoyances.md`：工作烦心事清单（高耗时重复环节，作为新 Skill 候选池）
 - `briefs/`：可复用的任务简报（含 `briefs/_TEMPLATE.md` 与 `briefs/queue/` 待派池）
 - `handoffs/`：跨会话交接单（`YYYY-MM-DD-<主题>.md`，只新增不覆盖）
+- `proposed/`：`weekly-review` 生成的记忆与 Skill 修改提案草稿（经人工审批后才落盘正式文件）
 - `people/`：常见合作对象档案（每人一页，新建参照 `people/_TEMPLATE.md`）
 - `projects/`：进行中与历史项目档案（每项目一页，新建参照 `projects/_TEMPLATE.md`）
 
@@ -83,6 +89,7 @@
 | 切换电脑或开工前，拉取远端最新记忆并对齐上下文 | `sync-brain-pull` | `skills/sync-brain-pull/SKILL.md` |
 | 收工前整理 `inbox.md` 归档，经敏感信息检查与二次确认后推送 | `sync-brain-push` | `skills/sync-brain-push/SKILL.md` |
 | 每周记忆大扫除：列出过期、冲突、重复与超一页条目并确认处理 | `brain-cleanup` | `skills/brain-cleanup/SKILL.md` |
+| 每周工作复盘（支持手动定时触发）：汇总纠错与重复活并生成修改提案到 `proposed/` | `weekly-review` | `skills/weekly-review/SKILL.md` |
 | 切换新会话前，沉淀一页纸交接单到 `handoffs/` | `handoff` | `skills/handoff/SKILL.md` |
 | 把刚跑通的真活沉淀为标准化 Skill 并生成各工具入口 | `skill-capture` | `skills/skill-capture/SKILL.md` |
 | 一条指令跑完指定 Skill 的全量 Eval 并输出分析建议 | `eval-run` | `skills/eval-run/SKILL.md` |
