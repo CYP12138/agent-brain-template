@@ -55,6 +55,11 @@
    - **先出方案再派发**：提出并行拆分方案（子任务清单、隔离方式与验收标准），**经用户确认后再启动并行执行**，避免误开多 Agent 消耗额度或污染工作区。
    - **隔离执行与跨模型质检**：代码类任务优先用独立工作区（如 `git worktree` 或工具内置隔离分支/子代理）避免冲突，非代码任务分独立输出目录；完工后优先换用另一家模型（或全新独立上下文）对照 `taste.md` 与 Eval 做质检，最终汇总成一份精简总汇报交用户集中验收。
 
+8. **交付前品味自检（原 `taste-review` 常驻化）**
+   - **自动自检**：产出重要方案、报告、周/月报、对外同步消息或关键文档前，**自动对照 `voice.md` 与 `taste.md` 做交付前自检**（核对结论先行、事实与数据导向、表达黑名单、红线及正反例；若 `taste.md` 尚未积累有效条目，明确提示并仅依据 `voice.md` 自检）。
+   - **主动点名审稿**：若用户主动要求「审稿」「把把关」，只给 `ship` / `fix` / `start over` 裁决并逐条引用原文点明违反规则之处，**未经要求不代写修改版**。
+   - **毙稿沉淀闭环**：若用户毙掉某稿件，主动提议追加一条 `- [YYYY-MM-DD] <毙稿对象> → <原因>` 到 `taste.md`「日常毙稿与品味迭代记录」，经用户确认后落盘（供后续 `brain-train` 挖掘隐性规则）。
+
 ## 目录结构索引（Brain Map）
 
 ### 记忆与档案正文
@@ -63,11 +68,10 @@
 - `facts.md`：经核实、带日期标注的真实业务事实、工具链与交付红线
 - `decisions.md`：历史重要决策台账（日期、决策内容与原因）
 - `taste.md`：我的审美与质量判断标准（5 正例 + 5 反例、红线规则及日常毙稿迭代记录）
-- `inbox.md`：日常临时想法与待归档碎片速记入口
 - `annoyances.md`：工作烦心事清单（高耗时重复环节，作为新 Skill 候选池）
 - `briefs/`：可复用的任务简报（含 `briefs/_TEMPLATE.md` 与 `briefs/queue/` 待派池）
 - `handoffs/`：跨会话交接单（`YYYY-MM-DD-<主题>.md`，只新增不覆盖）
-- `proposed/`：`weekly-review` 生成的记忆与 Skill 修改提案草稿（经人工审批后才落盘正式文件）
+- `proposed/`：`brain-train` 生成的记忆训练与清理提案草稿（经人工审批后才落盘正式文件）
 - `people/`：常见合作对象档案（每人一页，新建参照 `people/_TEMPLATE.md`）
 - `projects/`：进行中与历史项目档案（每项目一页，新建参照 `projects/_TEMPLATE.md`）
 
@@ -87,11 +91,10 @@
 | --- | --- | --- |
 | 首次导入后交互式初始化（4 阶段可断点续跑） | `init-brain` | `skills/init-brain/SKILL.md` |
 | 切换电脑或开工前，拉取远端最新记忆并对齐上下文 | `sync-brain-pull` | `skills/sync-brain-pull/SKILL.md` |
-| 收工前整理 `inbox.md` 归档，经敏感信息检查与二次确认后推送 | `sync-brain-push` | `skills/sync-brain-push/SKILL.md` |
-| 每周记忆大扫除：列出过期、冲突、重复与超一页条目并确认处理 | `brain-cleanup` | `skills/brain-cleanup/SKILL.md` |
-| 每周工作复盘（支持手动定时触发）：汇总纠错与重复活并生成修改提案到 `proposed/` | `weekly-review` | `skills/weekly-review/SKILL.md` |
+| 收工前做敏感信息检查，经确认后安全提交并推送到远端 | `sync-brain-push` | `skills/sync-brain-push/SKILL.md` |
+| 统一记忆训练与定期复盘：扫描实战项目与本库，生成脱敏训练、隐性审美规则挖掘与记忆清理提案到 `proposed/` | `brain-train` | `skills/brain-train/SKILL.md` |
+| 全景审视已有全部记忆，生成带文件定位的总览，方便人工查阅与手动修改 | `brain-review` | `skills/brain-review/SKILL.md` |
 | 切换新会话前，沉淀一页纸交接单到 `handoffs/` | `handoff` | `skills/handoff/SKILL.md` |
 | 把刚跑通的真活沉淀为标准化 Skill 并生成各工具入口 | `skill-capture` | `skills/skill-capture/SKILL.md` |
 | 一条指令跑完指定 Skill 的全量 Eval 并输出分析建议 | `eval-run` | `skills/eval-run/SKILL.md` |
 | 在固定评测集护栏内自动微调迭代 `SKILL.md`（仅本地 commit/回滚） | `skill-optimize` | `skills/skill-optimize/SKILL.md` |
-| 对照 `taste.md` 与 `voice.md` 做主编审稿或挖掘隐性审美规则 | `taste-review` | `skills/taste-review/SKILL.md` |
