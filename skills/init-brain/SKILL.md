@@ -22,7 +22,7 @@ description: 引导新用户完成个人持久化记忆系统的 4 阶段冷启�
 | 阶段 | 检测标准 | 状态判定 |
 | --- | --- | --- |
 | **阶段 1：个人档案采访** | `me.md`、`voice.md`、`facts.md` 均不再包含 `<!-- STATUS: UNINITIALIZED -->` | 已完成 / 未完成 |
-| **阶段 2：首个痛点 Skill** | `skills/` 下存在除全部内置 Skill（`init-brain`、`sync-brain-pull`、`sync-brain-push`、`brain-cleanup`、`weekly-review`、`handoff`、`skill-capture`、`eval-run`、`skill-optimize`、`taste-review`）及 `_TEMPLATE` 之外的新 Skill | 已完成 / 未完成 |
+| **阶段 2：首个痛点 Skill** | `skills/` 下存在除全部内置 Skill（`init-brain`、`sync-brain-pull`、`sync-brain-push`、`brain-train`、`brain-review`、`handoff`、`skill-capture`、`eval-run`、`skill-optimize`）及 `_TEMPLATE` 之外的新 Skill | 已完成 / 未完成 |
 | **阶段 3：10 案 Eval 基线** | `evals/<skill-name>/` 下存在 `GRADER.md`、`cases/case-01`～`case-10` 与 `log.md` | 已完成 / 未完成 |
 | **阶段 4：审美标准 `taste.md`** | `taste.md` 不再包含 `<!-- STATUS: UNINITIALIZED -->`（或 `decisions.md` 已记录暂缓原因） | 已完成 / 已暂缓 / 未完成 |
 
@@ -131,9 +131,11 @@ description: 引导新用户完成个人持久化记忆系统的 4 阶段冷启�
 2. 提醒用户将本地仓库绑定到自己的私有 Git 远端（如 `git remote add origin <私有仓库地址>` 并完成首次推送）。
 3. 简明说明后续日常持久化工作流与常用内置 Skill：
    - **开工 / 切换电脑前**：运行 `sync-brain-pull`；
-   - **日常工作中**：临时想法、新事实、踩坑经验随手按 `- [YYYY-MM-DD] ...` 追加到 `inbox.md`，烦心重复活记入 `annoyances.md`；
-   - **收工 / 切换电脑前**：运行 `sync-brain-push`（含收工回顾、归档落盘与安全推送）；
-   - **进阶习惯**：切会话前用 `handoff`、跑通新活后用 `skill-capture`、做体检与迭代用 `eval-run` / `skill-optimize`、交付前用 `taste-review` 审稿、每周用 `brain-cleanup` 大扫除，并可在工具中手动配置每周定时运行 `weekly-review` 生成改进提案到 `proposed/`。
+   - **日常实战工作**：正常推进外部实战项目与本库工作，无需手动记碎片；高频烦心重复活可记入 `annoyances.md`，重要交付前按 `AGENTS.md` 自动对照 `voice.md` / `taste.md` 做品味自检；
+   - **首次全量训练与定期复盘**：若用户手头已有历史实战项目或文档目录，初始化完成后即可立刻运行一次 `brain-train`（手动全量模式）扫描沉淀业务口径、审美正反例与项目档案；日常可手动触发或在工具中配置每周定时运行 `brain-train` 生成提案到 `proposed/`，一句确认后一键落盘；
+   - **随时全景审视**：运行 `brain-review` 生成带文件与行号定位的全量记忆总览；
+   - **收工 / 切换电脑前**：运行 `sync-brain-push`（敏感信息自检 + 远端状态检查 + 确认后安全提交推送）；
+   - **进阶习惯**：切会话前用 `handoff`、跑通新活后用 `skill-capture`、做体检与迭代用 `eval-run` / `skill-optimize`。
 
 ---
 

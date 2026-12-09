@@ -23,12 +23,12 @@
 | 阶段 | 方法论核心思想 | 本项目的具体实现与入口 |
 | --- | --- | --- |
 | **1. 任务简报（Briefs）** | 好提示词本质是写清目标、背景、完成标准、避坑与自检，并让 Agent 动手前先反问最多 5 个问题挖出盲区。 | [briefs/_TEMPLATE.md](briefs/_TEMPLATE.md)（含示例、实习生测试、交付后唱反调追问）、`briefs/queue/` 待派池，以及 [AGENTS.md](AGENTS.md) 简报规则。 |
-| **2. 长期记忆（Memory）** | 用纯文本 Markdown 沉淀我是谁、文风、事实与决策，开工先读、收工更新、定期大扫除；对话变长时勤做交接防止上下文衰减。 | `me.md` / `voice.md` / `facts.md` / `decisions.md` / `inbox.md` / `people/` / `projects/`；冷启动采访 [init-brain](skills/init-brain/SKILL.md)；跨设备同步与收工回顾 [sync-brain-pull](skills/sync-brain-pull/SKILL.md) & [sync-brain-push](skills/sync-brain-push/SKILL.md)；每周清理 [brain-cleanup](skills/brain-cleanup/SKILL.md)；切会话交接 [handoff](skills/handoff/SKILL.md)。 |
+| **2. 长期记忆（Memory）** | 用纯文本 Markdown 沉淀我是谁、文风、事实与决策，开工先读、定期/手动自动提炼与大扫除；对话变长时勤做交接防止上下文衰减。 | `me.md` / `voice.md` / `facts.md` / `decisions.md` / `people/` / `projects/`；冷启动采访 [init-brain](skills/init-brain/SKILL.md)；跨设备同步 [sync-brain-pull](skills/sync-brain-pull/SKILL.md) & [sync-brain-push](skills/sync-brain-push/SKILL.md)；统一训练与清理 [brain-train](skills/brain-train/SKILL.md)；全景审视 [brain-review](skills/brain-review/SKILL.md)；切会话交接 [handoff](skills/handoff/SKILL.md)。 |
 | **3. 技能沉淀（Skills）** | 不对着空文档硬写：先陪 Agent 跑通一遍真活、改到满意再沉淀为一页纸 SOP；一个 Skill 只干一件事，规则写清「为什么」，附带满意样本，新开空对话验收。 | [skills/_TEMPLATE/SKILL_TEMPLATE.md](skills/_TEMPLATE/SKILL_TEMPLATE.md)（含 `examples/` 样本目录）+ [skill-capture](skills/skill-capture/SKILL.md) 自动沉淀并同步 5 类工具入口。 |
 | **4. 评测与进化（Evals）** | 不凭感觉调教 AI：用真实历史案例 + 严格 PASS/FAIL 二分法裁判（非 1～5 分）做体检，先做人工裁判对账、留底盲测防过拟合，再在锁死护栏内让 Agent 自动微调迭代。 | `evals/_TEMPLATE/`（含 `GRADER_TEMPLATE.md`、`calibration_TEMPLATE.md`、`log_TEMPLATE.md`、`holdout/` 留底盲测）+ [eval-run](skills/eval-run/SKILL.md) + [skill-optimize](skills/skill-optimize/SKILL.md)（仅本地 commit/回滚，禁止 push）。 |
-| **5. 品味与能动性（Taste & Agency）** | 用 5 正 5 反和日常毙稿记录把审美写进文件，交给独立主编审稿把关；用烦心事清单、拒绝第一个「不行」、明确自主权限清单释放 Agent 能动性。 | [taste.md](taste.md) + [taste-review](skills/taste-review/SKILL.md)（`ship / fix / start over` 裁决 + `taste-mine` 挖掘隐性规则）+ [annoyances.md](annoyances.md) + [AGENTS.md](AGENTS.md) 自主权限与 3 条绕路规则。 |
+| **5. 品味与能动性（Taste & Agency）** | 用 5 正 5 反和日常毙稿记录把审美写进文件，交付前自动对照把关；用烦心事清单、拒绝第一个「不行」、明确自主权限清单释放 Agent 能动性。 | [taste.md](taste.md) + [AGENTS.md](AGENTS.md) 交付前品味自检规则与自主权限、3 条绕路规则 + [brain-train](skills/brain-train/SKILL.md) 隐性审美规则挖掘 + [annoyances.md](annoyances.md)。 |
 | **6. 多 Agent 并行** | 针对互不依赖、终点清晰且有验收标准的任务，隔离工作区并行推进，换另一家模型质检，早晚集中验收。 | 已写入 [AGENTS.md](AGENTS.md)「多 Agent 并行准则」：**Agent 自动识别适用场景 → 先出拆分方案请用户确认 → 隔离并行执行 → 跨模型/独立上下文质检汇总**；搭配下文 `git worktree` 与 `briefs/queue/` 使用。 |
-| **7. 定时复盘与安全边界** | 通过定期复盘把纠错与重复活沉淀成提案（只出草稿、人工审批），并严守密钥与自动化安全底线。（本模板刻意不内置晨报，避免强绑定特定邮箱/日历。） | [weekly-review](skills/weekly-review/SKILL.md)（由用户在工具中手动设每周定时，只写提案到 `proposed/`）+ [AGENTS.md](AGENTS.md) 安全铁律（密钥不进仓、工具逐个只读接入、新自动化前两周草稿模式）。 |
+| **7. 定时复盘与安全边界** | 通过定期复盘把纠错与重复活沉淀成提案（只出草稿、人工审批），并严守密钥与自动化安全底线。（本模板刻意不内置晨报，避免强绑定特定邮箱/日历。） | [brain-train](skills/brain-train/SKILL.md)（支持手动全量训练与每周定时草稿，只写提案到 `proposed/`）+ [AGENTS.md](AGENTS.md) 安全铁律（密钥不进仓、工具逐个只读接入、新自动化前两周草稿模式）。 |
 
 ---
 
@@ -76,14 +76,15 @@ flowchart TD
 ```mermaid
 flowchart LR
   A["开工 / 切换电脑"] --> B["执行 sync-brain-pull"]
-  B --> C["日常工作 & 碎片记入 inbox.md"]
-  C --> D["收工 / 切换前执行 sync-brain-push"]
-  D --> E["两段确认：归档落盘 + 安全推送"]
+  B --> C["日常实战干活\n（无需手记碎片）"]
+  C --> D["定期或手动运行 brain-train\n（脱敏提炼 + 记忆大扫除）"]
+  D --> E["审批提案并执行 sync-brain-push"]
 ```
 
 1. **开工前**：运行 `sync-brain-pull`，自动暂存本地未提交改动、变基拉取远端更新、恢复暂存，并在核心记忆变动时自动重读对齐。
-2. **日常记录**：临时想法、新事实、踩坑经验随手按 `- [YYYY-MM-DD] ...` 追加到 `inbox.md`。
-3. **收工前**：运行 `sync-brain-push`，经第 1 次确认将 `inbox.md` 归档写入正式文件（新建项目/人物档案自动套用 `_TEMPLATE.md`），再经敏感信息自检与第 2 次确认后提交推送。
+2. **日常实战**：正常推进外部实战项目或本库工作，无需手动记碎片。
+3. **训练与清理**：想训练时手动运行 `brain-train`（或由每周定时任务自动运行），自动扫描外部实战目录、本仓库记录与可选对话日志，生成脱敏训练提案与存量记忆清理提案到 `proposed/`，一句确认后一键落盘。
+4. **收工前**：运行 `sync-brain-push`，经敏感信息自检与确认后安全提交并推送到远端。
 
 ---
 
@@ -92,9 +93,9 @@ flowchart LR
 - **先写简报再干活**：大活按 [`briefs/_TEMPLATE.md`](briefs/_TEMPLATE.md) 写清目标与避坑，先让 Agent 最多提 5 个问题。
 - **跑通即沉淀**：刚陪跑完的重复活，用 [`skill-capture`](skills/skill-capture/SKILL.md) 存成独立 Skill。
 - **体检与自动迭代**：用 [`eval-run`](skills/eval-run/SKILL.md) 跑分定位短板，再用 [`skill-optimize`](skills/skill-optimize/SKILL.md) 在护栏内自动调优。
-- **主编审稿守门**：重要交付前跑一遍 [`taste-review`](skills/taste-review/SKILL.md)，只找问题不代写；烦心重复活记入 [`annoyances.md`](annoyances.md)。
-- **每周记忆大扫除**：定期用 [`brain-cleanup`](skills/brain-cleanup/SKILL.md) 清理过期、冲突、重复与超一页条目。
-- **每周工作复盘（建议设定时任务）**：用 [`weekly-review`](skills/weekly-review/SKILL.md) 汇总近 7 天的 `handoffs/`、`inbox.md`、`git log`、`evals/` 与 `annoyances.md`，生成修改提案到 `proposed/`，严禁直接改正式文件，等你周一勾选审批再落盘。
+- **交付前自动品味自检**：重要交付前按 `AGENTS.md` 自动对照 `voice.md` / `taste.md` 把关；被毙稿件记入 [`taste.md`](taste.md)，烦心重复活记入 [`annoyances.md`](annoyances.md)。
+- **统一训练与定时复盘**：想训练大脑或定期复盘时运行 [`brain-train`](skills/brain-train/SKILL.md)，自动扫描外部实战项目、`handoffs/`、`evals/` 与全量记忆，生成脱敏训练提案与清理提案到 `proposed/`，确认后一键落盘。
+- **随时全景审视记忆**：想查看当前大脑到底记了哪些内容并手动修改时，运行 [`brain-review`](skills/brain-review/SKILL.md) 生成带文件与行号定位的全量记忆总览。
 - **勤开新会话**：上下文变长或车轱辘话时，用 [`handoff`](skills/handoff/SKILL.md) 存一页交接单再切新窗。
 
 ### 配置每周复盘定时任务（手动）
@@ -104,7 +105,7 @@ flowchart LR
 - **Antigravity**：在对话框输入 `/automation` 或 `/schedule`，周期设为每周一次（如每周日 22:00）。
 - **其他支持定时 / Routine 的工具**：按同样周期新建定时任务，直接复制以下提示词：
   ```plaintext
-  请读取并执行 skills/weekly-review/SKILL.md，基于近 7 天仓库记录生成本周复盘提案写入 proposed/，严禁直接修改任何正式记忆文件或 SKILL.md。
+  请读取并执行 skills/brain-train/SKILL.md（定时增量模式，扫描近 7 天），基于外部实战目录与本仓库记录生成本周复盘训练与清理提案写入 proposed/，严禁直接修改任何正式记忆文件或 SKILL.md。
   ```
 
 ---
@@ -135,11 +136,10 @@ flowchart LR
 | `facts.md` | 带日期的跨项目业务事实、工具链、衡量指标与交付红线 |
 | `decisions.md` | 历史重要决策台账（只追加、标废弃） |
 | `taste.md` | 质量与输出审美标准（5 正 5 反提炼、红线与日常毙稿迭代） |
-| `inbox.md` | 日常碎片速记入口（归档后仅末尾加状态标记，不删原文） |
 | `annoyances.md` | 工作烦心事清单（高耗时重复活候选池） |
 | `briefs/` | 可复用任务简报模板（`_TEMPLATE.md`）与待派池（`queue/`） |
 | `handoffs/` | 跨会话一页纸交接单（只新建不覆盖） |
-| `proposed/` | `weekly-review` 生成的每周记忆与 Skill 修改提案草稿（人工审批后落盘） |
+| `proposed/` | `brain-train` 生成的训练与记忆清理提案草稿（人工审批后落盘） |
 | `projects/` | 项目档案目录（含 `_TEMPLATE.md` 模板） |
 | `people/` | 合作对象档案目录（含 `_TEMPLATE.md` 模板） |
 | `skills/` | 可复用标准作业流程（`SKILL.md`，新建参照 `_TEMPLATE/SKILL_TEMPLATE.md`） |
@@ -154,14 +154,13 @@ flowchart LR
 | --- | --- | --- |
 | `init-brain` | 首次导入后交互式冷启动初始化（4 阶段可断点续跑） | `skills/init-brain/SKILL.md` |
 | `sync-brain-pull` | 跨电脑拉取最新记忆并自动重读核心文件 | `skills/sync-brain-pull/SKILL.md` |
-| `sync-brain-push` | 整理 `inbox.md` 归档 + 敏感信息检查 + 二次确认推送 | `skills/sync-brain-push/SKILL.md` |
-| `brain-cleanup` | 每周记忆大扫除：过期、冲突、重复与超一页检查 | `skills/brain-cleanup/SKILL.md` |
-| `weekly-review` | 每周工作复盘（支持手动定时）：生成修改提案到 `proposed/` | `skills/weekly-review/SKILL.md` |
+| `sync-brain-push` | 敏感信息自检 + 远端状态检查 + 确认后安全提交推送 | `skills/sync-brain-push/SKILL.md` |
+| `brain-train` | 统一记忆训练与定期复盘：脱敏提炼 + 隐性审美规则挖掘 + 记忆大扫除，生成提案到 `proposed/` | `skills/brain-train/SKILL.md` |
+| `brain-review` | 全景审视已有全部记忆，生成带文件与行号定位的总览，方便人工查阅与手动修改 | `skills/brain-review/SKILL.md` |
 | `handoff` | 切换新会话前沉淀一页纸交接单到 `handoffs/` | `skills/handoff/SKILL.md` |
 | `skill-capture` | 把刚跑通的真活沉淀为标准化 Skill 并同步入口 | `skills/skill-capture/SKILL.md` |
 | `eval-run` | 一条指令跑完指定 Skill 的全量 Eval 并输出分析建议 | `skills/eval-run/SKILL.md` |
 | `skill-optimize` | 在固定 Eval 护栏内自动迭代优化 `SKILL.md` | `skills/skill-optimize/SKILL.md` |
-| `taste-review` | 对照 `taste.md` 与 `voice.md` 审稿或挖掘隐性规则 | `skills/taste-review/SKILL.md` |
 
 ---
 
